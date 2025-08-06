@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        :root {
+            --primary: #e50914;
+            --secondary: #000000;
+            --text: #ffffff;
+            --accent: #ff0000;
+            --light: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary);
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-animation span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background-color: rgba(229, 9, 20, 0.1);
+            box-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 15s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .login-container {
+            background-color: rgba(26, 26, 26, 0.9);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            z-index: 1;
+            transform: scale(0.9);
+            opacity: 0;
+            animation: fadeIn 0.8s forwards 0.3s;
+            border: 1px solid rgba(229, 9, 20, 0.3);
+        }
+
+        @keyframes fadeIn {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--accent), var(--secondary), var(--primary));
+            z-index: -1;
+            border-radius: 12px;
+            background-size: 400%;
+            animation: glow 5s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes glow {
+            0% {
+                background-position: 0 0;
+            }
+            50% {
+                background-position: 300% 0;
+            }
+            100% {
+                background-position: 0 0;
+            }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 3px;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s;
+        }
+
+        .logo h1:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 20px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+        }
+
+        .input-group label {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus + label,
+        .input-group input:valid + label {
+            top: -10px;
+            left: 10px;
+            font-size: 0.8rem;
+            background-color: var(--light);
+            padding: 0 10px;
+            color: var(--primary);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border: none;
+            border-radius: 5px;
+            color: var(--text);
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(229, 9, 20, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .error-message {
+            color: var(--primary);
+            text-align: center;
+            margin-top: 20px;
+            height: 20px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .welcome-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--secondary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s;
+        }
+
+        .welcome-container.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .welcome-content {
+            background-color: rgba(26, 26, 26, 0.9);
+            padding: 50px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 600px;
+            transform: scale(0.8);
+            opacity: 0;
+            transition: all 0.8s;
+            border: 1px solid rgba(229, 9, 20, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .welcome-container.show .welcome-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .welcome-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .logout-btn {
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            border-radius: 5px;
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .logout-btn:hover {
+            background-color: var(--primary);
+            color: var(--text);
+            box-shadow: 0 0 20px rgba(229, 9, 20, 0.5);
+        }
+
+        @media (max-width: 500px) {
+            .login-container {
+                padding: 30px 20px;
+                margin: 0 20px;
+            }
+
+            .logo h1 {
+                font-size: 2rem;
+            }
+
+            .welcome-content {
+                padding: 30px 20px;
+                margin: 0 20px;
+            }
+
+            .welcome-content h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation" id="bg-animation"></div>
+
+    <div class="login-container" id="login-container">
+        <div class="logo">
+            <h1>Welcome Back</h1>
+        </div>
+        <form id="login-form">
+            <div class="input-group">
+                <input type="text" id="username" required>
+                <label for="username">Username</label>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" required>
+                <label for="password">Password</label>
+            </div>
+            <button type="submit" class="btn">Login</button>
+            <div class="error-message" id="error-message"></div>
+        </form>
+    </div>
+
+    <div class="welcome-container" id="welcome-container">
+        <div class="welcome-content">
+            <h1 id="welcome-title">Selamat Datang</h1>
+            <p id="welcome-message">Anda telah berhasil login ke sistem kami.</p>
+            <button class="logout-btn" id="logout-btn">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        // Create background animation elements
+        function createBackgroundAnimation() {
+            const bgAnimation = document.getElementById('bg-animation');
+            const colors = ['rgba(229, 9, 20, 0.1)', 'rgba(255, 0, 0, 0.1)', 'rgba(139, 0, 0, 0.1)'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const span = document.createElement('span');
+                    span.style.left = Math.random() * 100 + '%';
+                    span.style.width = Math.random() * 20 + 10 + 'px';
+                    span.style.height = span.style.width;
+                    span.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    span.style.animationDuration = Math.random() * 10 + 10 + 's';
+                    span.style.animationDelay = Math.random() * 5 + 's';
+                    
+                    bgAnimation.appendChild(span);
+                    
+                    // Remove element after animation completes
+                    setTimeout(() => {
+                        span.remove();
+                    }, parseFloat(span.style.animationDuration) * 1000);
+                }, i * 300);
+            }
+        }
+
+        // Initialize background animation
+        createBackgroundAnimation();
+        setInterval(createBackgroundAnimation, 5000);
+
+        // Login form handling
+        const loginForm = document.getElementById('login-form');
+        const errorMessage = document.getElementById('error-message');
+        const welcomeContainer = document.getElementById('welcome-container');
+        const welcomeTitle = document.getElementById('welcome-title');
+        const welcomeMessage = document.getElementById('welcome-message');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            
+            // Validate password
+            if (password !== 'salah') {
+                errorMessage.textContent = 'Password salah! Harap masukkan kata sandi yang benar';
+                errorMessage.style.opacity = '1';
+                
+                // Shake animation
+                loginForm.style.animation = 'none';
+                void loginForm.offsetWidth; // Trigger reflow
+                loginForm.style.animation = 'shake 0.5s';
+                
+                setTimeout(() => {
+                    errorMessage.style.opacity = '0';
+                }, 3000);
+                return;
+            }
+            
+            // If validation passes
+            errorMessage.style.opacity = '0';
+            
+            // Animate login container out
+            document.getElementById('login-container').style.animation = 'fadeOut 0.5s forwards';
+            
+            // Show welcome container
+            setTimeout(() => {
+                welcomeTitle.textContent = `Selamat Datang, ${username || 'Tamu'}!`;
+                welcomeMessage.textContent = `Halo ${username || 'Tamu'}, Anda telah berhasil login ke sistem kami.`;
+                welcomeContainer.classList.add('show');
+            }, 500);
+        });
+
+        // Logout functionality
+        logoutBtn.addEventListener('click', function() {
+            welcomeContainer.classList.remove('show');
+            
+            setTimeout(() => {
+                document.getElementById('login-container').style.animation = 'fadeIn 0.8s forwards';
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+            }, 500);
+        });
+
+        // Add shake animation
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+                20%, 40%, 60%, 80% { transform: translateX(10px); }
+            }
+            @keyframes fadeOut {
+                to { transform: scale(0.8); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
